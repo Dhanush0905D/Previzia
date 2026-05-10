@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Previzia - Smart Stock Predictions</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .ticker {
+      white-space: nowrap;
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+    .ticker p {
+      display: inline-block;
+      padding-left: 100%;
+      animation: ticker 15s linear infinite;
+    }
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+  </style>
+</head>
+<body class="bg-gray-900 text-gray-100">
+
+  <!-- Navbar -->
+  <nav class="bg-gray-800 shadow-lg px-8 py-4 flex justify-between items-center">
+    <div class="flex items-center space-x-3">
+      <img src="https://img.icons8.com/fluency/48/stock-share.png" alt="logo" class="w-8 h-8">
+      <span class="text-2xl font-bold text-white">Previzia</span>
+    </div>
+    <div class="flex items-center space-x-6 font-medium">
+      <ul class="flex space-x-6">
+        <li><a href="index.html" class="hover:text-blue-400">Home</a></li>
+        <li><a href="latestnews.html" class="hover:text-blue-400">News</a></li>
+        <li><a href="http://localhost:8501" class="hover:text-blue-400">Predict Now</a></li>
+        <li><a href="about.html" class="hover:text-blue-400">About</a></li>
+      </ul>
+      <div class="flex space-x-4 ml-8">
+        <a href="login.html" class="px-4 py-2 bg-blue-500 text-white rounded-full hover:bg-blue-600 transition">Login</a>
+        <a href="signup.html" class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 transition">Signup</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="text-center py-20 bg-gradient-to-r from-gray-800 to-gray-900">
+    <h1 class="text-5xl font-extrabold mb-4 animate-pulse">Predict Tomorrow's Stock Prices Today</h1>
+    <p class="text-xl text-gray-400 mb-8">AI-powered forecasts. Real-time market news. Smarter decisions.</p>
+    <a href="http://localhost:8501" class="px-8 py-3 bg-blue-500 text-white rounded-full text-lg font-bold hover:bg-blue-600 transition">Start Predicting</a>
+  </section>
+
+  <!-- News Ticker -->
+  <div class="ticker bg-gray-800 py-2 text-sm text-yellow-300 font-semibold">
+    <p>🚨 Nifty crosses 22,350... Reliance surges 2%... TCS dips amid weak guidance... Oil touches $85... Market Volatile Today 🚨</p>
+  </div>
+
+  <!-- Dynamic Market Overview -->
+  <section id="market" class="px-8 py-16 bg-gray-900">
+    <h2 class="text-3xl font-bold mb-8 text-center">Live Market Overview</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="market-data"></div>
+  </section>
+
+  <!-- Prediction Tool Section -->
+  <section class="px-8 py-16 bg-gradient-to-r from-blue-900 to-indigo-900 text-center">
+    <h2 class="text-4xl font-bold mb-4">AI Prediction Tool</h2>
+    <p class="text-lg text-gray-300 mb-6">Get instant predictions of next closing prices using cutting-edge models.</p>
+    <a href="http://localhost:8501" class="px-8 py-3 bg-green-500 text-white rounded-full text-lg font-bold hover:bg-green-600 transition">Predict Now</a>
+  </section>
+
+  <!-- Market Sentiment -->
+  <section class="px-8 py-16 bg-gray-800 text-center">
+    <h2 class="text-3xl font-bold mb-4">Market Sentiment</h2>
+    <p class="text-gray-400 mb-6">Based on current data, the market sentiment is:</p>
+    <div class="w-full bg-gray-700 rounded-full h-6 overflow-hidden">
+      <div id="sentiment-bar" class="bg-green-500 h-6 rounded-full text-right pr-4 font-bold" style="width: 72%;">72% Bullish</div>
+    </div>
+  </section>
+
+  <!-- Top Movers Carousel -->
+  <section class="px-8 py-16 bg-gray-900">
+    <h2 class="text-3xl font-bold mb-8 text-center">Top Movers</h2>
+    <div class="flex overflow-x-auto space-x-6 pb-4">
+      <div class="bg-gray-700 min-w-[300px] p-6 rounded-lg shadow-lg hover:scale-105 transform transition">
+        <h3 class="text-xl font-bold">Infosys</h3>
+        <p class="text-green-400 mt-2">+3.15%</p>
+      </div>
+      <div class="bg-gray-700 min-w-[300px] p-6 rounded-lg shadow-lg hover:scale-105 transform transition">
+        <h3 class="text-xl font-bold">Tata Steel</h3>
+        <p class="text-red-400 mt-2">-1.25%</p>
+      </div>
+      <div class="bg-gray-700 min-w-[300px] p-6 rounded-lg shadow-lg hover:scale-105 transform transition">
+        <h3 class="text-xl font-bold">HDFC Bank</h3>
+        <p class="text-green-400 mt-2">+2.05%</p>
+      </div>
+    </div>
+  </section>
+<!-- New to Stocks Section -->
+<section class="px-8 py-16 bg-gradient-to-r from-indigo-900 to-purple-900 text-center">
+  <h2 class="text-4xl font-bold mb-4">New to Stocks?</h2>
+  <p class="text-lg text-gray-300 mb-6">Don't worry! We provide an easy guide to help you understand the stock market and how to use our platform effectively.</p>
+  <a href="educational.html" class="px-8 py-3 bg-yellow-500 text-gray-900 rounded-full text-lg font-bold hover:bg-yellow-600 transition">Learn the Basics</a>
+</section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="px-8 py-16 bg-gray-900 text-center animate-fade-in-up">
+    <h2 class="text-3xl font-bold mb-4">Contact Us</h2>
+    <p class="text-gray-400 mb-4">Have questions or suggestions? Reach out to us anytime.</p>
+    <div class="mt-4 space-y-2">
+      <p class="text-gray-300">📧 Email: support@previzia.com</p>
+      <p class="text-gray-300">📞 Phone: +91 98765 43210</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-center py-8 bg-gray-900 text-gray-500">
+    &copy; 2025 Previzia. Built with ❤️ for smarter investors.
+  </footer>
+
+  <!-- Script for dynamic stock prices simulation -->
+  <script>
+    const stocks = [
+      { name: 'Nifty 50', price: 22350.55, change: 0.85 },
+      { name: 'Sensex', price: 74350.20, change: -0.25 },
+      { name: 'Reliance', price: 2765.10, change: 1.15 },
+      { name: 'TCS', price: 3425.00, change: -0.65 },
+      { name: 'HDFC Bank', price: 1570.80, change: 0.95 },
+      { name: 'Infosys', price: 1410.55, change: -0.30 },
+    ];
+
+    function updateMarketData() {
+      const container = document.getElementById('market-data');
+      container.innerHTML = '';
+      stocks.forEach(stock => {
+        let randomChange = (Math.random() * 1 - 0.5).toFixed(2);
+        stock.price = (stock.price * (1 + randomChange / 100)).toFixed(2);
+        stock.change = parseFloat(randomChange);
+        const color = stock.change >= 0 ? 'text-green-400' : 'text-red-400';
+        const sign = stock.change >= 0 ? '+' : '';
+        container.innerHTML += `
+          <div class="bg-gray-800 rounded-lg p-6 shadow-lg hover:scale-105 transform transition">
+            <h3 class="text-xl font-bold">${stock.name}</h3>
+            <p class="${color} mt-2">${sign}${stock.change}%</p>
+            <p class="mt-4 text-gray-400">₹ ${stock.price}</p>
+          </div>
+        `;
+      });
+    }
+
+    function updateSentiment() {
+      const bar = document.getElementById('sentiment-bar');
+      const value = Math.floor(Math.random() * 50) + 50;
+      bar.style.width = value + '%';
+      bar.textContent = value + '% Bullish';
+      bar.className = value > 60 ? 'bg-green-500 h-6 rounded-full text-right pr-4 font-bold' : 'bg-red-500 h-6 rounded-full text-right pr-4 font-bold';
+    }
+
+    setInterval(updateMarketData, 1000);
+    setInterval(updateSentiment, 1000);
+
+    updateMarketData();
+    updateSentiment();
+  </script>
+
+</body>
+</html>

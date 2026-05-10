@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login – Previzia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-gray-100 flex flex-col min-h-screen">
+
+  <!-- === Login form === -->
+  <section class="max-w-md mx-auto my-auto px-6 py-16">
+    <h1 class="text-4xl font-bold text-center mb-8">Log In</h1>
+
+    <form id="loginForm" class="space-y-6 bg-gray-800 p-8 rounded-xl shadow-lg">
+      <input id="email"    type="email"    placeholder="Email"     class="block w-full p-3 rounded-lg bg-gray-700" required />
+      <input id="password" type="password" placeholder="Password" class="block w-full p-3 rounded-lg bg-gray-700" required />
+
+      <button class="w-full bg-blue-600 hover:bg-blue-700 py-3 rounded-lg font-semibold">
+        Sign in
+      </button>
+    </form>
+
+    <p class="text-center mt-4">
+      No account?
+      <a href="signup.html" class="text-blue-400 underline">Sign up</a>
+    </p>
+  </section>
+
+  <!-- === Ensure dummy users are in this tab too === -->
+  <script>
+    if (!sessionStorage.getItem("users")) {
+      const dummy = [
+        { name: "Alice", email: "alice@example.com", password: "alice123" },
+        { name: "Bob",   email: "bob@example.com",   password: "bob123" }
+      ];
+      sessionStorage.setItem("users", JSON.stringify(dummy));
+    }
+  </script>
+
+  <!-- === Login logic === -->
+  <script>
+
+
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const email    = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      const users = JSON.parse(sessionStorage.getItem("users"));
+      const user  = users.find((u) => u.email === email && u.password === password);
+
+      if (user) {
+        alert(`Welcome, ${user.name}!`);
+        location.href = "index.html";      
+      } else {
+        alert("Invalid credentials – try again or sign up.");
+      }
+    });
+  </script>
+</body>
+</html>

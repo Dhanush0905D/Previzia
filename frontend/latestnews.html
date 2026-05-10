@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Latest News - Previzia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .fade-in {
+      animation: fadeInUp 1s ease forwards;
+      opacity: 0;
+    }
+    @keyframes fadeInUp {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body class="bg-gray-900 text-gray-100">
+
+  <!-- Navbar -->
+  <nav class="bg-gray-800 shadow-lg px-8 py-4 flex justify-between items-center">
+    <div class="flex items-center space-x-3">
+      <img src="https://img.icons8.com/fluency/48/stock-share.png" alt="logo" class="w-8 h-8">
+      <span class="text-2xl font-bold text-white">Previzia</span>
+    </div>
+    <ul class="flex space-x-6 font-medium">
+      <li><a href="index.html" class="hover:text-blue-400">Home</a></li>
+      <li><a href="latestnews.html" class="hover:text-blue-400">News</a></li>
+      <li><a href="http://localhost:8501" class="hover:text-blue-400">Predict Now</a></li>
+      <li><a href="about.html" class="hover:text-blue-400">About</a></li>
+    </ul>
+  </nav>
+
+  <!-- Latest News -->
+  <section id="news" class="px-8 py-20 bg-gradient-to-r from-gray-900 to-gray-800 min-h-screen">
+    <h2 class="text-5xl font-extrabold mb-12 text-center bg-gradient-to-r from-blue-400 via-purple-500 to-pink-500 bg-clip-text text-transparent animate-pulse">🔥 Latest Stock Market Buzz</h2>
+    <div id="news-container" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">Loading news...</div>
+  </section>
+
+  <footer class="text-center py-8 bg-gray-900 text-gray-500">
+    &copy; 2025 Previzia. All Rights Reserved.
+  </footer>
+
+  <script>
+    const API_KEY = 'tLhJii3JFKs9v4eUr42LIAuhgd6U9XNM24SDL0pC';
+    const NEWS_ENDPOINT = `https://api.marketaux.com/v1/news/all?language=en&filter_entities=true&api_token=${API_KEY}`;
+
+    async function fetchNews() {
+      try {
+        const response = await fetch(NEWS_ENDPOINT);
+        const data = await response.json();
+
+        const newsContainer = document.getElementById('news-container');
+        newsContainer.innerHTML = '';
+
+        data.data.forEach(item => {
+          const newsItem = document.createElement('div');
+          newsItem.classList.add('bg-gradient-to-br', 'from-gray-800', 'to-gray-700', 'rounded-xl', 'p-6', 'shadow-lg', 'hover:scale-105', 'transform', 'transition', 'fade-in', 'hover:shadow-2xl', 'hover:from-indigo-800', 'hover:to-purple-700');
+
+          newsItem.innerHTML = `
+            <span class="text-xs uppercase text-yellow-400 bg-gray-700 px-2 py-1 rounded-full mb-2 inline-block">Breaking</span>
+            <h3 class="text-xl font-bold mb-2"><a href="${item.url}" target="_blank" class="hover:underline hover:text-blue-400">${item.title}</a></h3>
+            <p class="text-gray-400 mb-3 text-sm">${new Date(item.published_at).toLocaleString()}</p>
+            <p class="text-gray-300 mb-4">${item.description || 'No description available.'}</p>
+            <a href="${item.url}" target="_blank" class="inline-block text-blue-400 font-bold hover:underline">Read Full Article →</a>
+          `;
+
+          newsContainer.appendChild(newsItem);
+        });
+      } catch (error) {
+        document.getElementById('news-container').innerHTML = '<p class="text-red-400 font-bold text-center">⚠️ Failed to load news. Please try again later.</p>';
+        console.error('Error fetching stock news:', error);
+      }
+    }
+
+    fetchNews();
+  </script>
+
+</body>
+</html>

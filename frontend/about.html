@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About - Previzia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .fade-in {
+      animation: fadeIn 1.2s ease forwards;
+      opacity: 0;
+    }
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-gray-900 text-gray-100">
+
+  <!-- Navbar -->
+  <nav class="bg-gray-800 shadow-lg px-8 py-4 flex justify-between items-center">
+    <div class="flex items-center space-x-3">
+      <img src="https://img.icons8.com/fluency/48/stock-share.png" alt="logo" class="w-8 h-8">
+      <span class="text-2xl font-bold text-white">Previzia</span>
+    </div>
+    <ul class="flex space-x-6 font-medium">
+      <li><a href="index.html" class="hover:text-blue-400">Home</a></li>
+      <li><a href="latestnews.html" class="hover:text-blue-400">News</a></li>
+      <li><a href="http://localhost:8501" class="hover:text-blue-400">Predict Now</a></li>
+      <li><a href="about.html" class="hover:text-blue-400">About</a></li>
+    </ul>
+  </nav>
+
+  <!-- About Section -->
+  <section class="max-w-4xl mx-auto px-6 py-20 text-center fade-in">
+    <h1 class="text-5xl font-extrabold mb-6 bg-gradient-to-r from-blue-400 via-purple-500 to-pink-500 bg-clip-text text-transparent animate-pulse">About Previzia</h1>
+    <div class="bg-gradient-to-br from-gray-800 to-gray-700 rounded-2xl p-10 shadow-2xl hover:shadow-purple-800 transition-all duration-500">
+      <p class="text-lg text-gray-300 mb-6 leading-relaxed">Previzia is a futuristic AI-powered stock prediction and financial data platform designed for the new age investor. We combine machine learning, big data, and real-time market analysis to give you predictive insights like never before. Whether you're a beginner or a professional trader, Previzia is here to sharpen your edge.</p>
+      <p class="text-gray-400 text-md mb-8">Our goal is simple: help you stay ahead in the stock market with cutting-edge technology, elegant dashboards, and accurate predictions delivered in seconds.</p>
+      <a href="http://localhost:8501" class="inline-block bg-blue-500 hover:bg-blue-600 text-white px-8 py-3 rounded-full font-bold transition transform hover:scale-105">Try Prediction</a>
+    </div>
+  </section>
+
+  <footer class="text-center py-8 bg-gray-900 text-gray-500">
+    &copy; 2025 Previzia.
+  </footer>
+
+</body>
+</html>
